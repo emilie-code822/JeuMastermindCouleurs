@@ -70,4 +70,58 @@ public class CouleurMastermind {
     public String getCodeSecretColore() {
         return formaterCombinaison(codeSecret);
     }
+    
+        public static boolean estCouleurValide(char c) {
+        char maj = Character.toUpperCase(c);
+        for (char autorisee : COULEURS_DISPONIBLES) {
+            if (autorisee == maj) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int[] evaluerProposition(char[] proposition) {
+        essaisRestants--;
+
+        int bienPlaces = 0;
+        int malPlaces = 0;
+
+        boolean[] secretUtilise = new boolean[TAILLE];
+        boolean[] propUtilisee = new boolean[TAILLE];
+
+        // 1. Compter les lettres bien placees
+        for (int i = 0; i < TAILLE; i++) {
+            char p = Character.toUpperCase(proposition[i]);
+            if (p == codeSecret[i]) {
+                bienPlaces++;
+                secretUtilise[i] = true;
+                propUtilisee[i] = true;
+            }
+        }
+
+        // 2. Compter les lettres mal placees (sans recompter deux fois la meme lettre)
+        for (int i = 0; i < TAILLE; i++) {
+            if (propUtilisee[i]) {
+                continue;
+            }
+            char p = Character.toUpperCase(proposition[i]);
+            for (int j = 0; j < TAILLE; j++) {
+                if (!secretUtilise[j] && p == codeSecret[j]) {
+                    malPlaces++;
+                    secretUtilise[j] = true;
+                    break;
+                }
+            }
+        }
+        return new int[]{bienPlaces, malPlaces};
+    }
+
+    public boolean estVictoire(int[] resultat) {
+        return resultat[0] == TAILLE;
+    }
+
+    public boolean partieFinie(boolean victoire) {
+        return victoire || essaisRestants <= 0;
+    }
 }
