@@ -1,6 +1,6 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * Emilie VANDECASTEELE
+ * Projet culture numérique : Jeu style mastermind
  */
 package jeumastermind;
 
@@ -71,7 +71,7 @@ public class CouleurMastermind {
         return formaterCombinaison(codeSecret);
     }
     
-        public static boolean estCouleurValide(char c) {
+    public static boolean estCouleurValide(char c) {
         char maj = Character.toUpperCase(c);
         for (char autorisee : COULEURS_DISPONIBLES) {
             if (autorisee == maj) {
